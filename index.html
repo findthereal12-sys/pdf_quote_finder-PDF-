@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Quote Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>Quote Finder</h1>
+      <p>上传 PDF，抽取句子，按全文或单本书搜索可引用内容。</p>
+    </div>
+
+    <div class="upload-wrap">
+      <label for="pdfInput" class="upload-label">上传 PDF 文档</label>
+      <input id="pdfInput" type="file" accept="application/pdf" multiple />
+      <div class="small-warning">建议上传可复制文字的 PDF。扫描版图片 PDF 目前不支持 OCR。</div>
+    </div>
+
+    <div class="sidebar-controls">
+      <button id="showAllBtn" class="mini-btn">显示全部文档</button>
+      <button id="manageDocsBtn" class="mini-btn">批量管理</button>
+      <button id="clearDbBtn" class="mini-btn">清空数据</button>
+    </div>
+
+    <div id="docList" class="doc-list"></div>
+  </aside>
+
+  <main class="main-panel">
+    <section class="toolbar">
+      <div class="toolbar-title">
+        <h2>PDF 引文检索工具</h2>
+        <p>支持总搜索与单文档搜索，结果可完整滚动查看。</p>
+      </div>
+      <div class="status-pill" id="docScopePill">当前范围：全部文档</div>
+    </section>
+
+    <section class="search-box">
+      <div class="search-row">
+        <input id="globalSearchInput" type="text" placeholder="在全部文档中检索词语，例如 desire, institution, memory" />
+        <button id="globalSearchBtn">全文搜索</button>
+        <button id="refreshBtn">刷新结果</button>
+      </div>
+      <div class="search-caption">
+        全文搜索会在全部已启用文档的句子里查找关键词，并显示全部命中结果。结果框内可滚动查看更多内容。
+      </div>
+    </section>
+
+    <section class="doc-search-box">
+      <div class="search-row">
+        <input id="docSearchInput" type="text" placeholder="在当前选中文档中搜索。如果未选中文档，将提示你先选择。" />
+        <button id="docSearchBtn">单文档搜索</button>
+        <button id="reindexBtn">重建索引</button>
+      </div>
+      <div class="search-caption">
+        单文档搜索适合在某一本书里精确找句子。标题来自 PDF 元数据标题或文件名。
+      </div>
+    </section>
+
+    <section id="statusBar" class="status-bar">准备就绪。请先上传 PDF 文档。</section>
+
+    <section class="results-panel">
+      <div class="toolbar-title">
+        <h2>搜索结果</h2>
+        <p id="resultsSummary">当前还没有检索结果。</p>
+      </div>
+      <div id="resultsScrollWrap" class="results-scroll-wrap">
+        <section id="resultsContainer">
+          <div class="empty-state">
+            当前还没有检索结果。<br />
+            上传文档后，输入关键词开始搜索。
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="favorites-panel">
+      <div class="toolbar-title">
+        <h2>收藏句子</h2>
+        <p>收藏内容会单独保存在本地，不会因为重新上传文档或停用文档而消失。</p>
+      </div>
+      <div id="favoritesContainer" class="favorites-grid">
+        <div class="empty-state">
+          当前还没有收藏的句子。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="contextModal" class="context-modal hidden">
+    <div class="context-modal-card">
+      <div class="context-modal-header">
+        <div id="contextModalTitle" class="context-modal-title">上下文</div>
+        <button id="closeContextModalBtn" class="mini-btn">关闭</button>
+      </div>
+      <div id="contextModalMeta" class="context-modal-meta"></div>
+      <div id="contextModalBody" class="context-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="renderer.js"></script>
+</body>
+</html>
